@@ -23,16 +23,21 @@
   };
 
   async function checkAuth() {
-    const res = await fetch('/api/admin/me');
-    const data = await res.json();
-    if (data.authenticated) {
-      loginSection.hidden = true;
-      dashboard.hidden = false;
-      await loadDashboard();
-    } else {
-      dashboard.hidden = true;
-      loginSection.hidden = false;
+    try {
+      const res = await fetch('/api/admin/me');
+      if (!res.ok) throw new Error('Auth check failed');
+      const data = await res.json();
+      if (data.authenticated) {
+        loginSection.hidden = true;
+        dashboard.hidden = false;
+        await loadDashboard();
+        return;
+      }
+    } catch {
+      // Show login form if API is unavailable or unauthenticated
     }
+    dashboard.hidden = true;
+    loginSection.hidden = false;
   }
 
   async function loadDashboard() {
