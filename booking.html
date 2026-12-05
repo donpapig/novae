@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161616"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Request an Anvoll experience or business consultation.">
+<title>Reservations — Anvoll</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="editorial.css"><link rel="stylesheet" href="house.css?v=3ec8e326b2"><script defer src="languages.js"></script><script defer src="locale.js?v=8685052d15"></script>
+<script defer src="experience.js?v=b664727756"></script><script defer src="supabase-config.js"></script><script defer src="app.js"></script></head>
+<body class="booking-page"><a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a href="./" class="identity" aria-label="Anvoll home"><b>ANVOLL</b><small>MARRAKECH</small></a>
+  <nav class="primary-nav" id="site-nav" aria-label="Main navigation"><a class="nav-item" href="founder.html" >The founder</a><a class="nav-item" href="concierge.html" >Concierge</a><a class="nav-item" href="retreats.html" >Retreats</a><a class="nav-item" href="consulting.html" >Consulting</a><a class="nav-item" href="26-club.html" >26 Club</a></nav>
+  <div class="mast-actions"><div class="language-picker">
+    <button type="button" class="language-button" id="language" aria-haspopup="menu" aria-expanded="false"
+      aria-controls="language-menu" aria-labelledby="language-label language-name">
+      <span class="language-globe" aria-hidden="true"></span><span aria-hidden="true" id="language-code">EN</span>
+      <span class="language-chevron" aria-hidden="true"></span><span class="visually-hidden" id="language-label">Language</span>
+      <span class="visually-hidden" id="language-name" lang="en" data-languages>English</span>
+    </button>
+    <div class="language-panel" id="language-menu" role="menu" aria-labelledby="language-label" data-languages inert><button type="button" role="menuitemradio" data-language="en" lang="en" aria-checked="true" tabindex="-1"><span>English</span></button><button type="button" role="menuitemradio" data-language="fr" lang="fr" aria-checked="false" tabindex="-1"><span>Français</span></button><button type="button" role="menuitemradio" data-language="es" lang="es" aria-checked="false" tabindex="-1"><span>Español</span></button><button type="button" role="menuitemradio" data-language="de" lang="de" aria-checked="false" tabindex="-1"><span>Deutsch</span></button></div>
+  </div>
+    <a class="reserve-nav" href="booking.html" aria-current="page">Reservations</a>
+    <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false"><i aria-hidden="true"></i><span>Menu</span></button>
+  </div>
+</header><main id="main">
+  <section class="booking-banner">
+    <div class="frame">
+      <p class="eyebrow">Reservations</p>
+      <h1 id="booking-title">Plan your <em>experience.</em></h1>
+      <p id="booking-intro">Tell us what you need, then choose a preferred date.</p>
+    </div>
+  </section>
+  <section class="booking-layout frame" aria-label="Reservations">
+    <div class="booking-panel">
+      <ol class="booking-steps" aria-label="Request steps">
+        <li aria-current="step">1. Questionnaire</li><li>2. Preferred date</li><li>3. Contact</li><li>4. Review</li>
+      </ol>
+      <p id="setup-notice" hidden>Online enquiries are currently unavailable.</p>
+      <form id="booking-form" hidden>
+        <section data-step="0">
+          <h2 tabindex="-1">Tell us what you need</h2>
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="" selected disabled>Select a service</option>
+            <option value="fitness">Private fitness session</option>
+            <option value="wellness">Wellness and recovery</option>
+            <option value="hiking">Hiking &amp; outdoor activities</option>
+            <option value="retreat">Camps &amp; retreats</option>
+            <option value="consulting">Business consultation</option>
+          </select>
+          <fieldset class="service-questions" data-service="fitness" hidden disabled><legend>About your request</legend>
+            <div class="field"><label for="training-focus">What would you like to focus on?</label><select id="training-focus" required><option value="" selected disabled>Select an option</option><option>Strength training</option><option>Conditioning</option><option>Sport-specific coaching</option><option>General fitness</option><option>I’d like a recommendation</option></select></div>
+            <div class="field"><label for="training-level">How would you describe your training experience?</label><select id="training-level" required><option value="" selected disabled>Select an option</option><option>New to training</option><option>Train occasionally</option><option>Train regularly</option><option>Competitive athlete</option></select></div>
+            <div class="field"><label for="fitness-notes">Where would you prefer to train? <span>(optional)</span></label><textarea id="fitness-notes" rows="3" maxlength="800"></textarea></div>
+          </fieldset>
+          <fieldset class="service-questions" data-service="wellness" hidden disabled><legend>About your request</legend>
+            <div class="field"><label for="wellness-interest">What kind of wellness experience are you looking for?</label><select id="wellness-interest" required><option value="" selected disabled>Select an option</option><option>Recovery after training</option><option>Spa or hammam</option><option>Mobility or gentle movement</option><option>I’d like a recommendation</option></select></div>
+            <div class="field"><label for="wellness-notes">What would you like us to keep in mind? <span>(optional)</span></label><textarea id="wellness-notes" rows="3" maxlength="800"></textarea></div>
+          </fieldset>
+          <fieldset class="service-questions" data-service="hiking" hidden disabled><legend>About your request</legend>
+            <div class="field"><label for="outdoor-interest">What would you like to do?</label><select id="outdoor-interest" required><option value="" selected disabled>Select an option</option><option>Guided hike</option><option>Trail run</option><option>Outdoor training</option><option>Another outdoor activity</option><option>I’d like a recommendation</option></select></div>
+            <div class="field"><label for="arrival-date">Arrival date in Marrakech <span>(optional)</span></label><input id="arrival-date" type="date"></div>
+            <div class="field"><label for="arrival-time">Expected arrival time in Marrakech</label><input id="arrival-time" type="time" required></div>
+            <div class="field"><label for="outdoor-level">What pace suits your group?</label><select id="outdoor-level" required><option value="" selected disabled>Select an option</option><option>Easy</option><option>Moderate</option><option>Challenging</option><option>Mixed experience levels</option></select></div>
+            <div class="field"><label for="outdoor-notes">Share any preferences for your group. <span>(optional)</span></label><textarea id="outdoor-notes" rows="3" maxlength="800"></textarea></div>
+          </fieldset>
+          <fieldset class="service-questions" data-service="retreat" hidden disabled><legend>About your request</legend>
+            <div class="field"><label for="retreat-format">What kind of retreat are you planning?</label><select id="retreat-format" required><option value="" selected disabled>Select an option</option><option>Training weekend</option><option>Fitness and recovery retreat</option><option>Private group camp</option><option>I’d like a recommendation</option></select></div>
+            <div class="field"><label for="retreat-arrival">Expected arrival time in Marrakech <span>(optional)</span></label><input id="retreat-arrival" type="time"></div>
+            <div class="field"><label for="retreat-notes">What would you like your group to get out of the retreat? <span>(optional)</span></label><textarea id="retreat-notes" rows="3" maxlength="800"></textarea></div>
+          </fieldset>
+          <fieldset class="service-questions" data-service="consulting" hidden disabled><legend>About your request</legend>
+            <div class="field"><label for="business">Business name</label><input id="business" type="text" required maxlength="150"></div>
+            <div class="field"><label for="business-type">What type of business do you run?</label><select id="business-type" required><option value="" selected disabled>Select an option</option><option>Hotel or riad</option><option>Fitness or wellness business</option><option>Sports brand or venue</option><option>Company or team</option><option>Other</option></select></div>
+            <div class="field"><label for="engagement">What kind of support do you need?</label><select id="engagement" required><option value="" selected disabled>Select an option</option><option>Advisor for a specific decision</option><option>Project-based consulting</option><option>Hands-on delivery partner</option><option>Ongoing strategic partner</option><option>I’d like to discuss the options</option></select></div>
+            <div class="field"><label for="consulting-notes">What are you building or looking to improve? <span>(optional)</span></label><textarea id="consulting-notes" rows="3" maxlength="800"></textarea></div>
+          </fieldset>
+          <div id="guest-field" class="guest-field" hidden>
+            <label for="guests">How many people are coming?</label>
+            <div class="guest-control">
+              <button type="button" data-guests="-1" aria-label="Remove a guest">−</button>
+              <input type="number" name="guests" id="guests" min="1" step="1" value="1" required>
+              <button type="button" data-guests="1" aria-label="Add a guest">+</button>
+            </div>
+          </div>
+          <div class="step-actions"><button class="button button-dark" type="submit">Choose a date</button></div>
+        </section>
+        <section data-step="1" hidden>
+          <h2 tabindex="-1">Choose a preferred date</h2>
+          <fieldset class="date-section">
+            <legend>Preferred date</legend>
+            <div class="date-toolbar">
+              <button type="button" data-month="-1" aria-label="Previous month">‹</button>
+              <span id="calendar-month" aria-live="polite"></span>
+              <button type="button" data-month="1" aria-label="Next month">›</button>
+            </div>
+            <div class="calendar-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+            <div class="calendar-days" id="calendar-days" role="group" aria-label="Choose a preferred date"></div>
+            <p id="date-error" class="field-error" role="alert" hidden>Choose a preferred date to continue.</p>
+          </fieldset>
+          <div class="step-actions"><button type="button" class="text-link" data-back>Back</button><button class="button button-dark" type="submit">Continue to contact details</button></div>
+        </section>
+        <section data-step="2" hidden>
+          <h2 tabindex="-1">Your contact details</h2>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+          <div class="field"><label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="field"><label for="notes">Anything else we should know? <span>(optional)</span></label><textarea id="notes" name="notes" rows="4" maxlength="800"></textarea></div>
+          <div class="step-actions"><button type="button" class="text-link" data-back>Back</button><button type="submit" class="button button-dark">Review request</button></div>
+        </section>
+        <section data-step="3" hidden>
+          <h2 tabindex="-1">Review &amp; payment</h2>
+          <p id="save-error" role="alert" hidden>We couldn’t send your request. Please try again.</p>
+          <dl class="review-summary" id="review-summary"></dl>
+          <fieldset class="payment-section" style="margin-top:1.75rem;border:1px solid rgba(22,22,22,0.16);padding:1.25rem;">
+            <legend style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;padding:0 0.5rem;">Payment method</legend>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(22,22,22,0.12);">
+              <span style="font-size:0.9rem;opacity:0.75;">Estimated total</span>
+              <strong id="payment-total" style="font-size:1.25rem;font-weight:500;">—</strong>
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;">
+                <input type="radio" name="payment_method" value="card" checked style="width:auto;margin:0;">
+                <span><strong>Credit / Debit Card</strong> — Instant confirmation</span>
+              </label>
+            </div>
+            <div class="field" style="margin-bottom:0.75rem;">
+              <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;">
+                <input type="radio" name="payment_method" value="bank_transfer" style="width:auto;margin:0;">
+                <span><strong>Bank Transfer</strong> — Invoice &amp; IBAN sent by email</span>
+              </label>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;">
+                <input type="radio" name="payment_method" value="pay_on_arrival" style="width:auto;margin:0;">
+                <span><strong>Pay on Arrival / Invoice</strong> — Settle in Marrakech</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="step-actions"><button type="button" class="text-link" data-back>Back</button><button type="submit" class="button button-dark">Confirm &amp; submit</button></div>
+        </section>
+      </form>
+      <section id="booking-complete" hidden>
+        <h2 tabindex="-1">Request received.</h2>
+        <p id="complete-message">Anvoll will contact you by email to discuss availability.</p>
+        <p id="complete-reference" style="font-family:monospace;font-size:0.95rem;margin-top:0.75rem;opacity:0.85;"></p>
+        <div class="step-actions"><button class="text-link" type="button" id="restart">Start another request</button><a class="button button-dark" href="./">Back to Anvoll</a></div>
+      </section>
+      <noscript><p>Enable JavaScript to send a request.</p></noscript>
+    </div>
+    <aside class="booking-aside">
+      <img id="service-image" src="assets/anvoll-experiences.webp" width="768" height="512" alt="">
+      <div>
+        <p class="eyebrow">Reservations</p>
+        <h2 id="service-title">Your time in Marrakech</h2>
+        <dl><div><dt>Service</dt><dd id="summary-service">Select a service</dd></div><div><dt>Preferred date</dt><dd id="summary-date">Choose a date</dd></div><div id="summary-guest-row"><dt>Guests</dt><dd id="summary-guests">1 guest</dd></div></dl>
+        <p class="preview-note">Your preferred date is subject to confirmation.</p>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer class="foot"><div class="foot-brand"><a href="./" class="identity" aria-label="Anvoll home"><b>ANVOLL</b><small>MARRAKECH</small></a><p>Fitness, wellness &amp; hospitality</p></div>
+<nav aria-label="Explore Anvoll"><a class="" href="founder.html" >The founder</a><a class="" href="concierge.html" >Concierge</a><a class="" href="retreats.html" >Retreats</a><a class="" href="consulting.html" >Consulting</a><a class="" href="26-club.html" >26 Club</a><a class="" href="booking.html" >Reservations</a><a class="" href="admin.html" >Admin</a></nav>
+<div class="foot-social"><small>Marrakech, Morocco</small><a class="" href="https://www.instagram.com/anvollfitness/" target="_blank" rel="noopener noreferrer" >@anvollfitness</a><a class="" href="https://www.instagram.com/26clubmarrakech/" target="_blank" rel="noopener noreferrer" >@26clubmarrakech</a></div></footer></body></html>

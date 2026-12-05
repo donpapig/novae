@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161616">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Desk — Anvoll</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="house.css?v=3ec8e326b2">
+  <style>
+    .admin-shell { min-height: 75vh; padding-bottom: 5rem; }
+    .admin-login-wrap { padding: 5rem 0; }
+    .admin-login-box {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 2.75rem 2.5rem;
+      border: 1px solid rgba(22,22,22,0.18);
+      background: rgba(255,255,255,0.55);
+    }
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 1px solid rgba(22,22,22,0.14);
+    }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      margin: 1.5rem 0 2rem;
+      border-bottom: 1px solid rgba(22,22,22,0.12);
+    }
+    .admin-tab {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 0.65rem 0;
+      font: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: inherit;
+      opacity: 0.55;
+      cursor: pointer;
+    }
+    .admin-tab[aria-selected="true"] {
+      opacity: 1;
+      border-bottom-color: #161616;
+    }
+    .admin-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .admin-kpi {
+      padding: 1.5rem;
+      border: 1px solid rgba(22,22,22,0.14);
+      background: rgba(255,255,255,0.5);
+    }
+    .admin-kpi small {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+    .admin-kpi strong {
+      font-size: 2rem;
+      font-weight: 400;
+      display: block;
+      line-height: 1.1;
+    }
+    .admin-kpi span {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.65;
+      margin-top: 0.4rem;
+    }
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+    .admin-filters input,
+    .admin-filters select {
+      padding: 0.6rem 0.85rem;
+      border: 1px solid rgba(22,22,22,0.22);
+      background: rgba(255,255,255,0.6);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .admin-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(22,22,22,0.14);
+      background: rgba(255,255,255,0.55);
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .admin-table th,
+    .admin-table td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid rgba(22,22,22,0.1);
+      vertical-align: middle;
+    }
+    .admin-table th {
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      font-weight: 500;
+    }
+    .admin-table tr:hover td { background: rgba(22,22,22,0.03); }
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 1px solid rgba(22,22,22,0.28);
+    }
+    .badge-confirmed, .badge-paid { background: #161616; color: #f5f2eb; border-color: #161616; }
+    .badge-completed { background: #2d4a3e; color: #f5f2eb; border-color: #2d4a3e; }
+    .badge-cancelled, .badge-refunded { opacity: 0.5; text-decoration: line-through; }
+    .admin-quick-btn {
+      background: none;
+      border: 1px solid rgba(22,22,22,0.25);
+      padding: 0.3rem 0.65rem;
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .admin-quick-btn:hover { background: #161616; color: #f5f2eb; }
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(22,22,22,0.6);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 100;
+    }
+    .admin-modal[hidden] { display: none; }
+    .admin-drawer {
+      background: #f5f2eb;
+      color: #161616;
+      max-width: 540px;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 2.25rem;
+      border-left: 1px solid #161616;
+    }
+    .admin-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    .admin-detail-grid dt {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.6;
+    }
+    .admin-detail-grid dd { margin: 0.2rem 0 0; }
+    .admin-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .admin-card {
+      padding: 1.5rem;
+      border: 1px solid rgba(22,22,22,0.14);
+      background: rgba(255,255,255,0.5);
+    }
+    .admin-card h3 {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin: 0 0 1rem;
+      font-weight: 500;
+    }
+    .admin-bar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(22,22,22,0.08);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body class="booking-page">
+  <header class="mast">
+    <a href="./" class="identity" aria-label="Anvoll home"><b>ANVOLL</b><small>MARRAKECH</small></a>
+    <nav class="primary-nav" id="site-nav" aria-label="Main navigation">
+      <a class="nav-item" href="founder.html">The founder</a>
+      <a class="nav-item" href="concierge.html">Concierge</a>
+      <a class="nav-item" href="retreats.html">Retreats</a>
+      <a class="nav-item" href="consulting.html">Consulting</a>
+      <a class="nav-item" href="26-club.html">26 Club</a>
+    </nav>
+    <div class="mast-actions">
+      <a class="reserve-nav" href="booking.html">Reservations</a>
+    </div>
+  </header>
+
+  <section class="booking-banner">
+    <div class="frame">
+      <p class="eyebrow">Administration</p>
+      <h1>Anvoll <em>Desk.</em></h1>
+      <p>Manage private reservations, business consultations, and payments.</p>
+    </div>
+  </section>
+
+  <main id="main" class="admin-shell frame">
+    <section id="admin-login-section" class="admin-login-wrap" hidden>
+      <div class="admin-login-box">
+        <p class="eyebrow">Private Access</p>
+        <h2 style="margin:0.35rem 0 0.5rem;">Sign in to Desk</h2>
+        <p style="opacity:0.72;margin-bottom:1.5rem;font-size:0.92rem;">Enter your administrator password from <code>.env</code>.</p>
+        <form id="admin-login-form">
+          <div class="field">
+            <label for="admin-password">Admin password</label>
+            <input id="admin-password" type="password" required autocomplete="current-password">
+          </div>
+          <p id="login-error" class="field-error" role="alert" hidden>Invalid password. Please try again.</p>
+          <div class="step-actions" style="margin-top:1.25rem;">
+            <button type="submit" class="button button-dark" style="width:100%;">Enter Desk</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin-dashboard" hidden>
+      <div class="admin-topbar">
+        <div>
+          <p id="storage-badge" style="font-size:0.84rem;opacity:0.75;margin:0;"></p>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+          <a href="booking.html?service=consulting" class="text-link">+ New Consultation</a>
+          <button type="button" id="export-csv" class="text-link">Export CSV</button>
+          <button type="button" id="refresh-btn" class="text-link">Refresh</button>
+          <button type="button" id="logout-btn" class="button button-dark">Sign out</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="admin-tab" role="tab" data-tab="all" aria-selected="true">All Reservations</button>
+        <button type="button" class="admin-tab" role="tab" data-tab="consulting" aria-selected="false">Consultations</button>
+        <button type="button" class="admin-tab" role="tab" data-tab="payments" aria-selected="false">Payments &amp; Revenue</button>
+      </div>
+
+      <div class="admin-kpis">
+        <div class="admin-kpi">
+          <small>Total Requests</small>
+          <strong id="kpi-total">0</strong>
+          <span>All services &amp; enquiries</span>
+        </div>
+        <div class="admin-kpi">
+          <small>Consultations</small>
+          <strong id="kpi-consultations">0</strong>
+          <span>Business &amp; strategy</span>
+        </div>
+        <div class="admin-kpi">
+          <small>Confirmed</small>
+          <strong id="kpi-confirmed">0</strong>
+          <span id="kpi-pending-note">0 pending review</span>
+        </div>
+        <div class="admin-kpi">
+          <small>Paid Revenue</small>
+          <strong id="kpi-revenue">€0</strong>
+          <span>Confirmed payments</span>
+        </div>
+      </div>
+
+      <div id="payments-breakdown" class="admin-breakdown" hidden>
+        <div class="admin-card">
+          <h3>By Payment Method</h3>
+          <div id="breakdown-methods"></div>
+        </div>
+        <div class="admin-card">
+          <h3>By Service</h3>
+          <div id="breakdown-services"></div>
+        </div>
+      </div>
+
+      <div class="admin-filters">
+        <input type="search" id="filter-search" placeholder="Search name, email, or reference..." style="min-width:240px;flex:1;">
+        <select id="filter-service">
+          <option value="">All services</option>
+          <option value="consulting">Business consultation</option>
+          <option value="fitness">Private fitness</option>
+          <option value="wellness">Wellness &amp; recovery</option>
+          <option value="hiking">Hiking &amp; outdoor</option>
+          <option value="retreat">Camps &amp; retreats</option>
+        </select>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Client</th>
+              <th>Service</th>
+              <th>Preferred Date</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody">
+            <tr><td colspan="8" style="text-align:center;padding:2rem;opacity:0.65;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="detail-modal" class="admin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="admin-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;border-bottom:1px solid rgba(22,22,22,0.14);padding-bottom:1rem;">
+        <div>
+          <p class="eyebrow" id="modal-ref">ANV-000000</p>
+          <h2 id="modal-title" style="margin:0.25rem 0 0;">Client Name</h2>
+        </div>
+        <button type="button" id="modal-close" class="text-link">Close</button>
+      </div>
+      <dl class="admin-detail-grid" id="modal-details"></dl>
+      <div id="modal-answers" style="margin:1.25rem 0;padding:1.1rem;border:1px solid rgba(22,22,22,0.14);background:rgba(255,255,255,0.5);font-size:0.88rem;line-height:1.55;"></div>
+      <form id="modal-update-form" style="margin-top:1.5rem;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="field">
+            <label for="edit-status">Booking status</label>
+            <select id="edit-status">
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-payment-status">Payment status</label>
+            <select id="edit-payment-status">
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+              <option value="refunded">Refunded</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-notes">Admin notes</label>
+          <textarea id="edit-notes" rows="4" placeholder="Internal notes, follow-up details..."></textarea>
+        </div>
+        <div class="step-actions" style="margin-top:1.25rem;">
+          <button type="submit" class="button button-dark" style="width:100%;">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-brand"><a href="./" class="identity" aria-label="Anvoll home"><b>ANVOLL</b><small>MARRAKECH</small></a><p>Fitness, wellness &amp; hospitality</p></div>
+    <nav aria-label="Explore Anvoll"><a href="founder.html">The founder</a><a href="concierge.html">Concierge</a><a href="retreats.html">Retreats</a><a href="consulting.html">Consulting</a><a href="26-club.html">26 Club</a><a href="booking.html">Reservations</a></nav>
+    <div class="foot-social"><small>Marrakech, Morocco</small><a href="https://www.instagram.com/anvollfitness/" target="_blank" rel="noopener noreferrer">@anvollfitness</a><a href="https://www.instagram.com/26clubmarrakech/" target="_blank" rel="noopener noreferrer">@26clubmarrakech</a></div>
+  </footer>
+
+  <script defer src="admin.js"></script>
+</body>
+</html>
